@@ -1,0 +1,169 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<!DOCTYPE tasks [
+<!ELEMENT tasks (project*)>
+<!ELEMENT project (project_id,project_name,description,is_public,statuses,task*)>
+<!ELEMENT project_id (#PCDATA)>
+<!ELEMENT project_name (#PCDATA)>
+<!ELEMENT description (#PCDATA)>
+<!ELEMENT is_public (#PCDATA)>
+<!ELEMENT statuses (status+)>
+<!ELEMENT status EMPTY>
+<!ELEMENT task (task_id,summary,detail,percent_complete,priority,hours,start_date,end_date,creator,status_id,dependencies,assignees,history_entries)>
+<!ELEMENT task_id (#PCDATA)>
+<!ELEMENT summary (#PCDATA)>
+<!ELEMENT detail (#PCDATA)>
+<!ELEMENT percent_complete (#PCDATA)>
+<!ELEMENT priority (#PCDATA)>
+<!ELEMENT hours (#PCDATA)>
+<!ELEMENT start_date (#PCDATA)>
+<!ELEMENT end_date (#PCDATA)>
+<!ELEMENT creator (#PCDATA)>
+<!ELEMENT status_id (#PCDATA)>
+<!ELEMENT dependencies (dependent_on*,dependent_of*)>
+<!ELEMENT dependent_on (#PCDATA)>
+<!ELEMENT dependent_of (#PCDATA)>
+<!ELEMENT assignees (assignee*)>
+<!ELEMENT assignee (#PCDATA)>
+<!ELEMENT history_entries (history_entry*)>
+<!ELEMENT history_entry (task_id, field_name, old_value, updator, date)>
+<!ELEMENT field_name (#PCDATA)>
+<!ELEMENT old_value (#PCDATA)>
+<!ELEMENT updator (#PCDATA)>
+<!ELEMENT date (#PCDATA)>
+
+<!ATTLIST status id CDATA #REQUIRED>
+<!ATTLIST status name CDATA #REQUIRED>
+]>
+<tasks>
+<project>
+<project_id>38520</project_id>
+<project_name>Library</project_name>
+<description>Tasks concerning the general library</description>
+<is_public>Yes</is_public>
+<statuses>
+<status id="1" name="Open" />
+<status id="2" name="Closed" />
+<status id="3" name="Deleted" />
+<status id="100" name="None" />
+</statuses>
+<task>
+<task_id>104282</task_id>
+<summary>Auto-detect monitor</summary>
+<detail>List all I2C devices (/dev/i2c-*), and try to open each one to find all supported monitors.</detail>
+<percent_complete>0</percent_complete>
+<priority>7</priority>
+<hours>0</hours>
+<start_date>1094248800</start_date>
+<end_date>1094248800</end_date>
+<creator>nboichat</creator>
+<status_id>2</status_id>
+<dependencies>
+<dependent_on>100</dependent_on>
+</dependencies>
+<assignees>
+<assignee>nobody</assignee>
+</assignees>
+<history_entries>
+<history_entry>
+<task_id>104282</task_id>
+<field_name>status_id</field_name>
+<old_value>1</old_value>
+<updator>nboichat</updator>
+<date>1102692575</date>
+</history_entry>
+</history_entries>
+</task>
+<task>
+<task_id>104283</task_id>
+<summary>Auto-detect monitor</summary>
+<detail>List all I2C devices (/dev/i2c-*), and try to open each one to find all supported monitors.</detail>
+<percent_complete>0</percent_complete>
+<priority>1</priority>
+<hours>0</hours>
+<start_date>1094248800</start_date>
+<end_date>1094248800</end_date>
+<creator>nboichat</creator>
+<status_id>3</status_id>
+<dependencies>
+<dependent_on>100</dependent_on>
+</dependencies>
+<assignees>
+<assignee>nobody</assignee>
+</assignees>
+<history_entries>
+<history_entry>
+<task_id>104283</task_id>
+<field_name>status_id</field_name>
+<old_value>1</old_value>
+<updator>nboichat</updator>
+<date>1094251260</date>
+</history_entry>
+<history_entry>
+<task_id>104283</task_id>
+<field_name>priority</field_name>
+<old_value>7</old_value>
+<updator>nboichat</updator>
+<date>1094251320</date>
+</history_entry>
+</history_entries>
+</task>
+</project>
+<project>
+<project_id>38521</project_id>
+<project_name>Console tool</project_name>
+<description>Tasks concerning the console tool</description>
+<is_public>Yes</is_public>
+<statuses>
+<status id="1" name="Open" />
+<status id="2" name="Closed" />
+<status id="3" name="Deleted" />
+<status id="100" name="None" />
+</statuses>
+</project>
+<project>
+<project_id>38522</project_id>
+<project_name>Gnome tool</project_name>
+<description>Tasks concerning the Gnome GUI.</description>
+<is_public>Yes</is_public>
+<statuses>
+<status id="1" name="Open" />
+<status id="2" name="Closed" />
+<status id="3" name="Deleted" />
+<status id="100" name="None" />
+</statuses>
+<task>
+<task_id>104281</task_id>
+<summary>Port the old Gnome GUI</summary>
+<detail>Port the old Gnome GUI to plain C code, and to the new ddccontrol library and database.</detail>
+<percent_complete>100</percent_complete>
+<priority>5</priority>
+<hours>0</hours>
+<start_date>1094248800</start_date>
+<end_date>1094248800</end_date>
+<creator>nboichat</creator>
+<status_id>2</status_id>
+<dependencies>
+<dependent_on>100</dependent_on>
+</dependencies>
+<assignees>
+<assignee>nboichat</assignee>
+</assignees>
+<history_entries>
+<history_entry>
+<task_id>104281</task_id>
+<field_name>percent_complete</field_name>
+<old_value>0</old_value>
+<updator>nboichat</updator>
+<date>1102692536</date>
+</history_entry>
+<history_entry>
+<task_id>104281</task_id>
+<field_name>status_id</field_name>
+<old_value>1</old_value>
+<updator>nboichat</updator>
+<date>1102692550</date>
+</history_entry>
+</history_entries>
+</task>
+</project>
+</tasks>

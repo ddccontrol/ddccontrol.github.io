@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<!DOCTYPE docmanager [
+<!ELEMENT docmanager (docgroup+)>
+<!ELEMENT docgroup (doc_group_id,groupname,documents)>
+<!ELEMENT doc_group_id (#PCDATA)>
+<!ELEMENT groupname (#PCDATA)>
+<!ELEMENT documents (document*)>
+<!ELEMENT document (url,docid,title,data,state,updatedate,createdate,description,language,creator)>
+<!ELEMENT url (#PCDATA)>
+<!ELEMENT docid (#PCDATA)>
+<!ELEMENT title (#PCDATA)>
+<!ELEMENT data (#PCDATA)>
+<!ELEMENT state (#PCDATA)>
+<!ELEMENT updatedate (#PCDATA)>
+<!ELEMENT createdate (#PCDATA)>
+<!ELEMENT description (#PCDATA)>
+<!ELEMENT language (#PCDATA)>
+<!ELEMENT creator (#PCDATA)>
+]>
+<docmanager>
+<docgroup>
+<doc_group_id>83465</doc_group_id>
+<groupname>Users documentation</groupname>
+<documents>
+<document>
+<url>https://sourceforge.net/docman/display_doc.php?docid=24503&amp;#x26;group_id=117933</url>
+<docid>24503</docid>
+<title>Install instructions</title>
+<data>&amp;#x26;lt;h1&amp;#x26;gt;ddccontrol install instructions&amp;#x26;lt;/h1&amp;#x26;gt;
+&amp;#x26;lt;h2&amp;#x26;gt;Install ddccontrol database&amp;#x26;lt;/h2&amp;#x26;gt;
+&amp;#x26;lt;p&amp;#x26;gt;Fetch the latest database, either as a tarball (see Files), or directly from the CVS, with these command:&amp;#x26;lt;/p&amp;#x26;gt;
+&amp;#x26;lt;pre&amp;#x26;gt;cvs -d:pserver:anonymous@cvs.sourceforge.net:/cvsroot/ddccontrol login
+cvs -z3 -d:pserver:anonymous@cvs.sourceforge.net:/cvsroot/ddccontrol co ddccontrol-db&amp;#x26;lt;/pre&amp;#x26;gt;
+&amp;#x26;lt;p&amp;#x26;gt;Go in the newly created directory (ddccontrol-db), type :&amp;#x26;lt;/p&amp;#x26;gt;
+&amp;#x26;lt;pre&amp;#x26;gt;./configure&amp;#x26;lt;/pre&amp;#x26;gt;
+Followed by:
+&amp;#x26;lt;pre&amp;#x26;gt;make&amp;#x26;lt;/pre&amp;#x26;gt;
+Then finally log on as root, and type:
+&amp;#x26;lt;pre&amp;#x26;gt;make install&amp;#x26;lt;/pre&amp;#x26;gt;
+&amp;#x26;lt;h2&amp;#x26;gt;Install ddccontrol tools&amp;#x26;lt;/h2&amp;#x26;gt;
+&amp;#x26;lt;p&amp;#x26;gt;Fetch the latest tools, either as a tarball (see Files), or directly from the CVS, with these command:&amp;#x26;lt;/p&amp;#x26;gt;
+&amp;#x26;lt;pre&amp;#x26;gt;cvs -d:pserver:anonymous@cvs.sourceforge.net:/cvsroot/ddccontrol login
+cvs -z3 -d:pserver:anonymous@cvs.sourceforge.net:/cvsroot/ddccontrol co ddccontrol&amp;#x26;lt;/pre&amp;#x26;gt;
+&amp;#x26;lt;p&amp;#x26;gt;Go in the newly created directory (ddccontrol), type :&amp;#x26;lt;/p&amp;#x26;gt;
+&amp;#x26;lt;pre&amp;#x26;gt;./configure&amp;#x26;lt;/pre&amp;#x26;gt;
+Followed by:
+&amp;#x26;lt;pre&amp;#x26;gt;make&amp;#x26;lt;/pre&amp;#x26;gt;
+Then finally log on as root, and type:
+&amp;#x26;lt;pre&amp;#x26;gt;make install&amp;#x26;lt;/pre&amp;#x26;gt;
+&amp;#x26;lt;h2&amp;#x26;gt;Configure your kernel&amp;#x26;lt;/h2&amp;#x26;gt;
+&amp;#x26;lt;p&amp;#x26;gt;You will, in any case, need a 2.6.x kernel, 2.4.x kernels have not been tested and will probably not work.&amp;#x26;lt;/p&amp;#x26;gt;
+&amp;#x26;lt;h3&amp;#x26;gt;General I2C configuration&amp;#x26;lt;/h3&amp;#x26;gt;
+&amp;#x26;lt;p&amp;#x26;gt;When you build your kernel, the following options must be activated (either built-in or as modules):&amp;#x26;lt;/p&amp;#x26;gt;
+&amp;#x26;lt;ul&amp;#x26;gt;
+&amp;#x26;lt;li&amp;#x26;gt;&amp;#x26;lt;b&amp;#x26;gt;I2C support&amp;#x26;lt;/b&amp;#x26;gt; (Devices drivers-&amp;#x26;gt;I2C support).&amp;#x26;lt;/li&amp;#x26;gt;
+&amp;#x26;lt;li&amp;#x26;gt;&amp;#x26;lt;b&amp;#x26;gt;I2C device interface&amp;#x26;lt;/b&amp;#x26;gt;&amp;#x26;lt;/li&amp;#x26;gt;
+&amp;#x26;lt;/ul&amp;#x26;gt;
+&amp;#x26;lt;p&amp;#x26;gt;If you compile the drivers as a module, load it using:&amp;#x26;lt;/p&amp;#x26;gt;
+&amp;#x26;lt;pre&amp;#x26;gt;modprobe i2c-dev&amp;#x26;lt;/pre&amp;#x26;gt;
+&amp;#x26;lt;h3&amp;#x26;gt;nVidia configuration&amp;#x26;lt;/h3&amp;#x26;gt;
+&amp;#x26;lt;p&amp;#x26;gt;If you own a nVidia video card, you will need at least the kernel 2.6.9 or greater.&amp;#x26;lt;/p&amp;#x26;gt;
+&amp;#x26;lt;p&amp;#x26;gt;The following kernel options must be activated (as a module, or built-in):&amp;#x26;lt;/p&amp;#x26;gt;
+&amp;#x26;lt;ul&amp;#x26;gt;
+&amp;#x26;lt;li&amp;#x26;gt;&amp;#x26;lt;b&amp;#x26;gt;Framebuffer support enabled&amp;#x26;lt;/b&amp;#x26;gt; (Devices drivers-&amp;#x26;gt;Graphics support)&amp;#x26;lt;/li&amp;#x26;gt;
+&amp;#x26;lt;li&amp;#x26;gt;&amp;#x26;lt;b&amp;#x26;gt;nVidia Riva support&amp;#x26;lt;/b&amp;#x26;gt; and &amp;#x26;lt;b&amp;#x26;gt;Enable DDC Support&amp;#x26;lt;/b&amp;#x26;gt; (Devices drivers-&amp;#x26;gt;Graphics support)&amp;#x26;lt;/li&amp;#x26;gt;
+&amp;#x26;lt;/ul&amp;#x26;gt;
+&amp;#x26;lt;h3&amp;#x26;gt;ATI configuration&amp;#x26;lt;/h3&amp;#x26;gt;
+&amp;#x26;lt;p&amp;#x26;gt;To be written...&amp;#x26;lt;/p&amp;#x26;gt;</data>
+<state>active</state>
+<updatedate>1094149463</updatedate>
+<createdate>1093984930</createdate>
+<description>ddccontrol install instructions</description>
+<language>en</language>
+<creator>nboichat</creator>
+</document>
+<document>
+<url>https://sourceforge.net/docman/display_doc.php?docid=24504&amp;#x26;group_id=117933</url>
+<docid>24504</docid>
+<title>Supported hardware</title>
+<data>&amp;#x26;lt;p&amp;#x26;gt;&amp;#x26;lt;i&amp;#x26;gt;This list is of course incomplete, please contact the project maintainer if this software also works with other graphic cards and monitors.&amp;#x26;lt;/i&amp;#x26;gt;&amp;#x26;lt;/p&amp;#x26;gt;
+&amp;#x26;lt;h1&amp;#x26;gt;Graphic Cards&amp;#x26;lt;/h1&amp;#x26;gt;
+&amp;#x26;lt;h2&amp;#x26;gt;Working&amp;#x26;lt;/h2&amp;#x26;gt;
+&amp;#x26;lt;ul&amp;#x26;gt;
+&amp;#x26;lt;li&amp;#x26;gt;nVidia Geforce 3 Ti200 (by Hercules)&amp;#x26;lt;/li&amp;#x26;gt;
+&amp;#x26;lt;/ul&amp;#x26;gt;
+
+&amp;#x26;lt;h2&amp;#x26;gt;Not working&amp;#x26;lt;/h2&amp;#x26;gt;
+
+&amp;#x26;lt;ul&amp;#x26;gt;
+&amp;#x26;lt;li&amp;#x26;gt;nVidia nForce2 GPU (on a Shuttle SN41G2): Can&amp;#x27;t read/write anything from the I2C bus, not even the EDID.&amp;#x26;lt;/li&amp;#x26;gt;
+&amp;#x26;lt;/ul&amp;#x26;gt;
+
+&amp;#x26;lt;h1&amp;#x26;gt;Monitors&amp;#x26;lt;/h1&amp;#x26;gt;
+&amp;#x26;lt;h2&amp;#x26;gt;Working&amp;#x26;lt;/h2&amp;#x26;gt;
+&amp;#x26;lt;ul&amp;#x26;gt;
+&amp;#x26;lt;li&amp;#x26;gt;Mitsubishi Diamond Pro 2060u (first input)&amp;#x26;lt;/li&amp;#x26;gt;
+&amp;#x26;lt;li&amp;#x26;gt;Samsung 173T (VGA input)&amp;#x26;lt;/li&amp;#x26;gt;
+&amp;#x26;lt;/ul&amp;#x26;gt;
+</data>
+<state>active</state>
+<updatedate>1094141187</updatedate>
+<createdate>1093986113</createdate>
+<description>List of supported and unsupported hardware</description>
+<language>en</language>
+<creator>nboichat</creator>
+</document>
+</documents>
+</docgroup>
+</docmanager>
