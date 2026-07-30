@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block title %}Download - DDCcontrol{% endblock %}
+{% block content %}
+<header class="page-header">
+  <div>
+    <p class="eyebrow">Download</p>
+    <h1>Install DDCcontrol</h1>
+    <p class="lead">Distribution packages are the simplest route. Source releases provide the newest program and monitor profiles.</p>
+  </div>
+</header>
+
+<section class="content-band">
+  <div class="content-grid">
+    <aside class="toc" aria-label="On this page">
+      <a href="#packages">Packages</a>
+      <a href="#source">Source releases</a>
+      <a href="#build">Build from source</a>
+    </aside>
+    <div class="prose">
+      <h2 id="packages">Distribution packages</h2>
+      <p>Install both the program and monitor database. Package versions can trail upstream releases.</p>
+      <div class="command-list">
+        <div><span>Debian / Ubuntu</span><code>sudo apt install ddccontrol gddccontrol ddccontrol-db i2c-tools</code></div>
+        <div><span>Fedora</span><code>sudo dnf install ddccontrol ddccontrol-gtk</code></div>
+        <div><span>openSUSE</span><code>sudo zypper install ddccontrol i2c-tools</code></div>
+      </div>
+
+      <h2 id="source">Source releases</h2>
+      <div class="download-row">
+        <div><strong>DDCcontrol {{ ddc.version }}</strong><span>Released {{ ddc.date }}</span></div>
+        <a class="button primary" href="{{ ddc.url }}">Program release</a>
+      </div>
+      {% for asset in ddc.assets %}
+      <div class="asset-row"><code>{{ asset.name }}</code><a href="{{ asset.url }}">Download asset</a></div>
+      {% endfor %}
+      <div class="download-row">
+        <div><strong>Monitor database {{ db.version }}</strong><span>Released {{ db.date }}</span></div>
+        <a class="button primary" href="{{ db.url }}">Database release</a>
+      </div>
+      {% for asset in db.assets %}
+      <div class="asset-row"><code>{{ asset.name }}</code><a href="{{ asset.url }}">Download asset</a></div>
+      {% endfor %}
+
+      <h2 id="build">Build from source</h2>
+      <p>Install the build dependencies for your distribution, then build and install each repository. The database is required for monitor-specific controls.</p>
+      <pre><code>git clone {{ project_repo }}.git
+cd ddccontrol
+./autogen.sh
+./configure --prefix=/usr/local --sysconfdir=/etc
+make
+sudo make install</code></pre>
+      <p>See the <a href="{{ project_repo }}/blob/{{ ddc.version }}/README.md">release README</a> for dependencies and current setup details.</p>
+    </div>
+  </div>
+</section>
+{% endblock %}

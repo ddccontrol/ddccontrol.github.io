@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}Monitor database - DDCcontrol{% endblock %}
+{% block content %}
+<header class="page-header database-header">
+  <div>
+    <p class="eyebrow">Monitor database {{ db.version }}</p>
+    <h1>{{ monitor_count }} monitor profiles</h1>
+    <p class="lead">This index is generated directly from the XML profiles shipped in the current database release.</p>
+    <a class="button secondary" href="/database/contributing/">Contribute a monitor profile</a>
+  </div>
+</header>
+
+<section class="table-band">
+  <div class="table-tools">
+    <label for="profile-search">Filter profiles</label>
+    <input id="profile-search" type="search" placeholder="Search by PnP ID, name or include" autocomplete="off">
+    <p id="profile-count" aria-live="polite">Showing {{ monitor_count }} profiles</p>
+  </div>
+  <div class="table-scroll">
+    <table id="profile-table">
+      <thead><tr><th scope="col">PnP ID / profile</th><th scope="col">Monitor name</th><th scope="col">Type</th><th scope="col">Includes</th><th scope="col">Source</th></tr></thead>
+      <tbody>
+      {% for monitor in monitors %}
+        <tr>
+          <td><code>{{ monitor.pnp_id }}</code></td>
+          <td>{{ monitor.name }}</td>
+          <td>{{ monitor.profile_type }}</td>
+          <td>{{ monitor.includes or '-' }}</td>
+          <td><a href="{{ monitor.source_url }}">XML</a></td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  <p id="no-results" class="no-results" hidden>No profiles match this filter.</p>
+</section>
+{% endblock %}
+{% block scripts %}<script src="/assets/monitor-filter.js" defer></script>{% endblock %}

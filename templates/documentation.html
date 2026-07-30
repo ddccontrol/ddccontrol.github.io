@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}Documentation - DDCcontrol{% endblock %}
+{% block content %}
+<header class="page-header">
+  <div>
+    <p class="eyebrow">Documentation</p>
+    <h1>Configure and use DDCcontrol</h1>
+    <p class="lead">Documentation is rebuilt from the same {{ ddc.version }} source tag as the current program release.</p>
+  </div>
+</header>
+
+<section class="content-band">
+  <div class="link-sections">
+    <article>
+      <p class="section-index">01</p>
+      <h2>User guide</h2>
+      <p>Installation, monitor detection, graphical and command-line usage, troubleshooting and technical details.</p>
+      {% if docs_built %}
+      <a class="text-link" href="/docs/ddccontrol/latest/">Open current documentation</a>
+      <a class="quiet-link" href="/docs/ddccontrol/{{ ddc.version }}/">Pinned {{ ddc.version }} copy</a>
+      {% else %}
+      <a class="text-link" href="{{ project_repo }}/tree/{{ ddc.version }}/doc">Read documentation sources</a>
+      {% endif %}
+    </article>
+    <article>
+      <p class="section-index">02</p>
+      <h2>Monitor database</h2>
+      <p>Browse {{ monitor_count }} generated profiles or learn how to capture and submit monitor capabilities.</p>
+      <a class="text-link" href="/database/">Browse profiles</a>
+      <a class="quiet-link" href="/database/contributing/">Contribute a monitor</a>
+    </article>
+    <article>
+      <p class="section-index">03</p>
+      <h2>Development</h2>
+      <p>Source code, issue tracking, change history and release assets live in the project repositories.</p>
+      <a class="text-link" href="{{ project_repo }}">DDCcontrol repository</a>
+      <a class="quiet-link" href="{{ database_repo }}">Database repository</a>
+    </article>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Contribute a monitor - DDCcontrol{% endblock %}
+{% block content %}
+<header class="page-header">
+  <div>
+    <p class="eyebrow">Monitor database</p>
+    <h1>Contribute a monitor profile</h1>
+    <p class="lead">This guide is published from <code>ddccontrol-db</code> release {{ db.version }}.</p>
+  </div>
+</header>
+<section class="content-band">
+  <div class="article-layout">
+    <aside class="source-note">
+      <strong>Canonical source</strong>
+      <p>Corrections to this guide belong in the database repository.</p>
+      <a href="{{ database_repo }}/blob/{{ db.version }}/doc/how-to-add-a-monitor.md">Edit on GitHub</a>
+    </aside>
+    <article class="prose rendered-markdown">{{ guide_html | safe }}</article>
+  </div>
+</section>
+{% endblock %}

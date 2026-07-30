@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% block title %}DDCcontrol - Linux monitor control{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="hero-inner">
+    <img class="hero-logo" src="/assets/ddccontrol-logo.jpg" alt="DDCcontrol logo" width="220" height="220">
+    <div class="hero-copy">
+      <p class="eyebrow">Linux monitor control</p>
+      <h1>DDCcontrol</h1>
+      <p class="lead">Control brightness, contrast, color levels and other monitor settings from the command line or a GTK interface.</p>
+      <div class="actions">
+        <a class="button primary" href="/download/">Install DDCcontrol</a>
+        <a class="button secondary" href="/documentation/">Read the documentation</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="release-band" aria-labelledby="current-releases">
+  <div class="section-inner">
+    <div class="section-heading">
+      <p class="eyebrow">Current releases</p>
+      <h2 id="current-releases">Program and profiles, kept in sync</h2>
+    </div>
+    <div class="release-grid">
+      <article>
+        <div class="release-meta"><span>DDCcontrol</span><time>{{ ddc.date }}</time></div>
+        <h3>{{ ddc.version }}</h3>
+        <div class="release-notes">{{ ddc.notes_html | safe }}</div>
+        <a class="text-link" href="{{ ddc.url }}">View release and assets</a>
+      </article>
+      <article>
+        <div class="release-meta"><span>Monitor database</span><time>{{ db.date }}</time></div>
+        <h3>{{ db.version }}</h3>
+        <div class="release-notes">{{ db.notes_html | safe }}</div>
+        <a class="text-link" href="{{ db.url }}">View release and assets</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="workflow-band">
+  <div class="section-inner workflow-grid">
+    <div>
+      <p class="eyebrow">Two interfaces</p>
+      <h2>Use the desktop app or script it</h2>
+      <p><code>gddccontrol</code> provides a GTK interface. <code>ddccontrol</code> exposes the same monitor controls for terminals, scripts and automation.</p>
+    </div>
+    <div class="terminal" aria-label="DDCcontrol command example">
+      <div class="terminal-title">Shell</div>
+      <pre><code><span>$</span> sudo ddccontrol -p
+<span>$</span> sudo ddccontrol -r 0x10 \
+    -w 75 dev:/dev/i2c-4</code></pre>
+    </div>
+  </div>
+</section>
+
+<section class="database-band">
+  <div class="section-inner database-summary">
+    <div>
+      <p class="big-number">{{ monitor_count }}</p>
+      <p>monitor and reusable profiles in database release {{ db.version }}</p>
+    </div>
+    <div>
+      <h2>Monitor knowledge belongs in the database</h2>
+      <p>Search the generated profile index, inspect the exact XML source, or contribute support for another display.</p>
+      <a class="button secondary" href="/database/">Browse monitor profiles</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

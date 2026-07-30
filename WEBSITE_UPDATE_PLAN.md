@@ -4,6 +4,26 @@ Dette notatet oppsummerer en analyse av repoene under
 `/home/ltsb/git/ddccontrol` og foreslår en praktisk løsning for å modernisere
 `ddccontrol.github.io`.
 
+## Implementeringsstatus
+
+Planen ble implementert 13. juli 2026:
+
+- nettstedet bygges nå fra templates med en liten Python/Jinja-generator,
+- siste publiserte GitHub-releaser sjekkes ut som eksakte tags,
+- release-notater og nedlastbare assets hentes fra GitHub Release API,
+- DocBook-dokumentasjonen bygges og publiseres under både `latest` og
+  versjonsnummeret,
+- monitoroversikten genereres fra alle XML-profilene i `ddccontrol-db`,
+- den gamle siden bevares under `/legacy/`,
+- Pages-workflowen kjører ved push, manuelt, daglig og ved
+  `repository_dispatch`,
+- release-workflowene i begge kilderepoene sender rebuild-signal når
+  `WEBSITE_DISPATCH_TOKEN` er konfigurert.
+
+Den eneste operative konfigurasjonen som gjenstår etter merge, er å opprette
+`WEBSITE_DISPATCH_TOKEN` i `ddccontrol` og `ddccontrol-db`. En daglig
+schedule fungerer som fallback dersom tokenet mangler eller et dispatch feiler.
+
 ## Status
 
 `ddccontrol.github.io` er i dag en statisk nettside importert fra den gamle
