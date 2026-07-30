@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="DDCcontrol controls Linux monitor settings through DDC/CI.">
+  <meta name="theme-color" content="#16352d">
+  <title>{% block title %}DDCcontrol{% endblock %}</title>
+  <link rel="icon" href="/assets/ddccontrol-logo.jpg" type="image/jpeg">
+  <link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+  <a class="skip-link" href="#content">Skip to content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="/" aria-label="DDCcontrol home">
+        <img src="/assets/ddccontrol-logo.jpg" alt="" width="44" height="44">
+        <span>DDCcontrol</span>
+      </a>
+      <nav aria-label="Primary navigation">
+        <a href="/download/"{% if page == 'download' %} aria-current="page"{% endif %}>Download</a>
+        <a href="/documentation/"{% if page == 'documentation' %} aria-current="page"{% endif %}>Documentation</a>
+        <a href="/database/"{% if page == 'database' %} aria-current="page"{% endif %}>Monitor database</a>
+        <a href="{{ project_repo }}">GitHub</a>
+      </nav>
+    </div>
+  </header>
+  <main id="content">{% block content %}{% endblock %}</main>
+  <footer class="site-footer">
+    <div>
+      <span>DDCcontrol is free software for Linux.</span>
+      <nav aria-label="Footer navigation">
+        <a href="{{ project_repo }}/issues">Issues</a>
+        <a href="{{ project_repo }}/releases">Releases</a>
+        <a href="/legacy/">Legacy website</a>
+      </nav>
+    </div>
+    <small>Release data generated {{ generated_at }}.</small>
+  </footer>
+  {% block scripts %}{% endblock %}
+</body>
+</html>
